@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>YASIYA AI</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--red:#ff2638;--line:#292929;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#421018,transparent 45%),var(--bg);color:#f5f5f5;font-family:system-ui,Arial,sans-serif;min-height:100vh}
+.app{max-width:980px;margin:auto;min-height:100vh;padding:0 16px;display:flex;flex-direction:column}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.4px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#ff4051,#850016);display:grid;place-items:center;font-size:22px;box-shadow:0 0 24px #ff26383b}.brand span,h1 b{color:var(--red)}
+.pill{border:1px solid #383838;background:#151515;color:#ddd;padding:8px 11px;border-radius:20px;font-size:12px}
+main{width:100%;max-width:800px;margin:0 auto;flex:1;display:flex;flex-direction:column;padding:30px 0 16px}
+.welcome{text-align:center;margin:24px 0 28px}.orb{width:72px;height:72px;border-radius:23px;margin:0 auto 16px;display:grid;place-items:center;background:linear-gradient(145deg,#ff4051,#850016);font-size:34px;box-shadow:0 0 40px #ff263833}
+h1{font-size:clamp(32px,6vw,46px);letter-spacing:-1px;margin:0 0 8px}.sub{color:var(--muted);margin:0}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:620px;width:100%;margin:0 auto 24px}
+.suggestion{background:#121212;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:#eee;cursor:pointer}.suggestion:hover{border-color:var(--red)}.suggestion strong{display:block;font-size:13px;margin-bottom:4px}.suggestion small{color:var(--muted)}
+#chat{display:flex;flex-direction:column;gap:14px;padding-bottom:20px}.message{display:flex;gap:9px;max-width:92%;animation:pop .2s}.message.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:#a60019;display:grid;place-items:center;font-size:12px;font-weight:800}.user .avatar{background:#303030}.bubble{background:#171717;border:1px solid #2b2b2b;padding:12px 14px;border-radius:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#351017;border-color:#68202a}
+.composer-wrap{position:sticky;bottom:0;padding:12px 0 8px;background:linear-gradient(transparent,#080808 20%)}.composer{display:flex;align-items:flex-end;gap:8px;background:#151515;border:1px solid #393939;border-radius:18px;padding:9px}.composer:focus-within{border-color:#b52a39}
+textarea{resize:none;max-height:150px;min-height:42px;flex:1;background:transparent;border:0;outline:0;color:#fff;padding:10px 6px;font:inherit;line-height:1.4}textarea::placeholder{color:#777}
+button{font:inherit}.iconbtn,.send{height:42px;min-width:42px;border:0;border-radius:12px;cursor:pointer}.iconbtn{background:#292929;color:#fff}.send{background:linear-gradient(135deg,#ff3448,#bd001c);color:#fff;font-weight:800;padding:0 16px}.send:disabled{opacity:.5}
+.note{text-align:center;color:#777;font-size:11px;margin:9px 0;line-height:1.5}.typing{color:#aaa;font-size:13px;padding:8px 4px}footer{text-align:center;color:#666;font-size:11px;padding:15px 0 20px}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.suggestions{grid-template-columns:1fr}.message{max-width:97%}.brand{font-size:13px}.pill{font-size:10px}.welcome{margin:25px 0}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">✦</div><div>YASIYA <span>AI</span></div></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">සිංහල + EN</span><button class="pill" id="clearBtn">New chat ↻</button></div></header>
+<main>
+<section class="welcome" id="welcome"><div class="orb">✦</div><h1>Meet <b>YASIYA AI</b></h1><p class="sub">Your smart bilingual assistant · ඔබේ AI සහායකයා</p></section>
+<section class="suggestions" id="suggestions">
+<button class="suggestion" data-prompt="සිංහලෙන් Artificial Intelligence කියන්නේ මොකක්ද කියලා සරලව පැහැදිලි කරන්න."><strong>සිංහලෙන් පැහැදිලි කරන්න</strong><small>Learn something new</small></button>
+<button class="suggestion" data-prompt="Help me practise everyday English with simple Sinhala explanations."><strong>Practise English</strong><small>Learn with examples</small></button>
+<button class="suggestion" data-prompt="මට ලස්සන website එකක් හදන්න අදහස් දෙන්න."><strong>Website ideas</strong><small>Plan your next project</small></button>
+<button class="suggestion" data-prompt="Explain how computers work in both Sinhala and English."><strong>Technology help</strong><small>සිංහල සහ English</small></button>
+</section>
+<section id="chat" aria-live="polite"></section>
+<div class="composer-wrap"><div class="composer">
+<button class="iconbtn" id="micBtn" title="Voice input" aria-label="Voice input">🎙</button>
+<textarea id="prompt" rows="1" placeholder="Message YASIYA AI... / මෙතැන ලියන්න"></textarea>
+<button class="send" id="sendBtn">Send ➤</button></div>
+<p class="note" id="status">AI පිළිතුරු වැරදි විය හැකියි. වැදගත් තොරතුරු නැවත පරීක්ෂා කරන්න.</p></div>
+</main><footer>POWERED BY YASIYA · BILINGUAL AI EXPERIENCE</footer></div>
+<script>
+/* Backend Worker URL: after deploying worker.js, paste its URL below. */
+const API_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const chatEl=document.getElementById('chat'), box=document.getElementById('prompt'), sendBtn=document.getElementById('sendBtn');
+let history=[],busy=false;
+function addMessage(text,who){const row=document.createElement('div');row.className='message '+who;const av=document.createElement('div');av.className='avatar';av.textContent=who==='user'?'Y':'✦';const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(av,b);chatEl.append(row);row.scrollIntoView({behavior:'smooth',block:'nearest'});}
+async function sendMessage(text){text=(text||'').trim();if(!text||busy)return;
+ document.getElementById('welcome').style.display='none';document.getElementById('suggestions').style.display='none';addMessage(text,'user');box.value='';box.style.height='42px';busy=true;sendBtn.disabled=true;sendBtn.textContent='...';
+ const wait=document.createElement('div');wait.className='typing';wait.textContent='YASIYA AI is thinking…';chatEl.append(wait);
+ try{if(API_URL.includes('PASTE_YOUR'))throw new Error('SETUP');
+ const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-12)})});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||'Server error');
+ const answer=data.reply||'මට පිළිතුරක් ලබාගන්න බැරි වුණා.';history.push({role:'user',text},{role:'model',text:answer});history=history.slice(-12);wait.remove();addMessage(answer,'bot');
+ }catch(err){wait.remove();const msg=err.message==='SETUP'?'AI Server එක තවම සම්බන්ධ කරලා නැහැ. Worker URL එක index.html එකේ API_URL වෙත දාන්න.':'සම්බන්ධතාවයේ ගැටලුවක්. ටිකකින් නැවත උත්සාහ කරන්න. / Connection error. Please try again.';addMessage(msg,'bot');}
+ finally{busy=false;sendBtn.disabled=false;sendBtn.textContent='Send ➤';box.focus();}}
+sendBtn.addEventListener('click',()=>sendMessage(box.value));box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage(box.value)}});
+box.addEventListener('input',()=>{box.style.height='42px';box.style.height=Math.min(box.scrollHeight,150)+'px'});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.prompt)));
+document.getElementById('clearBtn').addEventListener('click',()=>{chatEl.innerHTML='';history=[];document.getElementById('welcome').style.display='block';document.getElementById('suggestions').style.display='grid';box.focus();});
+document.getElementById('micBtn').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('status').textContent='Voice input not supported here. Try Chrome.';return;}const rec=new SR();rec.lang='si-LK';rec.interimResults=false;document.getElementById('status').textContent='Listening… / සවන් දෙමින්…';rec.onresult=e=>{box.value=e.results[0][0].transcript;box.dispatchEvent(new Event('input'));document.getElementById('status').textContent='Voice captured. Press Send.';};rec.onerror=()=>document.getElementById('status').textContent='Could not hear clearly. Try again.';rec.start();});
+</script></body></html>
