@@ -42,7 +42,7 @@ button{font:inherit}.iconbtn,.send{height:42px;min-width:42px;border:0;border-ra
 </main><footer>POWERED BY YASIYA · BILINGUAL AI EXPERIENCE</footer></div>
 <script>
 /* Backend Worker URL: after deploying worker.js, paste its URL below. */
-const API_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const API_URL = "https://ai002.vercel.app/api/chat";
 const chatEl=document.getElementById('chat'), box=document.getElementById('prompt'), sendBtn=document.getElementById('sendBtn');
 let history=[],busy=false;
 function addMessage(text,who){const row=document.createElement('div');row.className='message '+who;const av=document.createElement('div');av.className='avatar';av.textContent=who==='user'?'Y':'✦';const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(av,b);chatEl.append(row);row.scrollIntoView({behavior:'smooth',block:'nearest'});}
